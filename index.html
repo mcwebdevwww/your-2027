@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080812">
+    <title>YOUR 2027 | Discover Your Future</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="stars" id="stars"></div>
+
+    <nav>
+        <div class="logo">✦ YOUR 2027</div>
+        <div class="nav-label">A NEW BEGINNING</div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="tag">✧ YOUR FUTURE EXPERIENCE ✧</div>
+            <h1>2027</h1>
+            <p>A new year. A new story. A thousand possibilities.</p>
+
+            <div class="countdown-heading">THE NEW YEAR BEGINS IN</div>
+
+            <div class="countdown">
+                <div class="time-box">
+                    <strong id="days">000</strong>
+                    <span>DAYS</span>
+                </div>
+                <div class="time-box">
+                    <strong id="hours">00</strong>
+                    <span>HOURS</span>
+                </div>
+                <div class="time-box">
+                    <strong id="minutes">00</strong>
+                    <span>MINUTES</span>
+                </div>
+                <div class="time-box">
+                    <strong id="seconds">00</strong>
+                    <span>SECONDS</span>
+                </div>
+            </div>
+
+            <p class="hero-note">Your 2027 story is waiting to be revealed.</p>
+        </section>
+
+        <section class="quiz-container" id="quizSection">
+            <div class="quiz-header">
+                <span>DISCOVER YOUR 2027</span>
+                <span id="progressText">QUESTION 1 OF 10</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div id="questionArea"></div>
+
+            <div class="quiz-buttons">
+                <button id="backBtn" class="back-btn" type="button">← BACK</button>
+                <button id="nextBtn" class="next-btn" type="button">NEXT →</button>
+            </div>
+        </section>
+
+        <section class="result-container" id="resultSection">
+            <div class="result-tag">✦ YOUR PERSONAL 2027 REPORT ✦</div>
+            <h2 id="resultName"></h2>
+            <p class="result-subtitle">Your 2027 story starts here.</p>
+
+            <div id="predictionCards" class="prediction-grid"></div>
+
+            <div class="lucky-card">
+                <span>YOUR LUCKY NUMBER</span>
+                <strong id="luckyNumber"></strong>
+                <span>YOUR LUCKY COLOUR</span>
+                <strong id="luckyColour"></strong>
+            </div>
+
+            <p class="disclaimer">
+                These predictions are randomly generated for entertainment.
+                They do not predict actual future events.
+            </p>
+
+            <div class="result-buttons">
+                <button id="shareBtn" class="next-btn" type="button">SHARE MY 2027 ↗</button>
+                <button id="restartBtn" class="back-btn" type="button">START AGAIN</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>✦ YOUR 2027 ✦</p>
+        <span>Made for a year full of possibilities.</span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>

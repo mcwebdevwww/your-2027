@@ -1,0 +1,353 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080812;
+    color: white;
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff80, transparent),
+        radial-gradient(2px 2px at 100px 120px, #e9c477, transparent),
+        radial-gradient(1px 1px at 200px 70px, white, transparent);
+    background-size: 250px 200px;
+    animation: starsMove 20s linear infinite;
+}
+
+@keyframes starsMove {
+    from { background-position: 0 0; }
+    to { background-position: 250px 200px; }
+}
+
+nav {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #eac477;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.nav-label {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 15px 40px;
+}
+
+.tag, .result-tag {
+    display: inline-block;
+    border: 1px solid #b58b4c;
+    color: #eac477;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(75px, 13vw, 125px);
+    margin: 15px 0;
+    letter-spacing: 8px;
+    background: linear-gradient(90deg, #fff1c7, #d5a64e, #fff1c7);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero > p {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.countdown-heading {
+    color: #c7a66d;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin: 35px 0 15px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.time-box {
+    min-width: 75px;
+    padding: 15px 10px;
+    background: #ffffff0b;
+    border: 1px solid #ffffff22;
+    border-radius: 12px;
+}
+
+.time-box strong {
+    display: block;
+    font-size: 29px;
+    color: #eac477;
+}
+
+.time-box span {
+    color: #888;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.hero .hero-note {
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.quiz-container, .result-container {
+    width: 90%;
+    max-width: 650px;
+    margin: 30px auto 80px;
+    padding: 35px;
+    border: 1px solid #ffffff22;
+    border-radius: 20px;
+    background: #ffffff09;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 70px #0008;
+}
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #eac477;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.progress-track {
+    height: 5px;
+    background: #ffffff15;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 10%;
+    background: linear-gradient(90deg, #a87934, #f0cf87);
+    transition: width .3s;
+}
+
+.question-title {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.question-subtitle {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.field-input, .choice-select {
+    width: 100%;
+    padding: 15px;
+    border-radius: 9px;
+    background: #10101d;
+    color: white;
+    border: 1px solid #353545;
+    outline: none;
+    font-size: 14px;
+}
+
+.field-input:focus, .choice-select:focus {
+    border-color: #d9ad62;
+}
+
+.option-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.option {
+    background: #ffffff08;
+    border: 1px solid #ffffff20;
+    color: #ddd;
+    padding: 17px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.option:hover {
+    border-color: #d9ad62;
+}
+
+.option.selected {
+    background: #d9ad6220;
+    border-color: #eac477;
+    color: #f3d493;
+}
+
+.quiz-buttons, .result-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.back-btn, .next-btn {
+    padding: 15px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.back-btn {
+    color: white;
+    background: #ffffff10;
+    border: 1px solid #ffffff25;
+}
+
+.next-btn {
+    color: #17100a;
+    background: linear-gradient(90deg, #b88b48, #f0cf87);
+    border: none;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.result-container {
+    display: none;
+    text-align: center;
+    animation: reveal .8s ease;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.result-container h2 {
+    color: #f0cf87;
+    font-size: 35px;
+    margin: 22px 0 8px;
+}
+
+.result-subtitle {
+    color: #999;
+    margin-bottom: 30px;
+}
+
+.prediction-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    text-align: left;
+}
+
+.prediction-card {
+    padding: 18px;
+    border: 1px solid #ffffff20;
+    background: #ffffff08;
+    border-radius: 12px;
+}
+
+.prediction-card h3 {
+    color: #eac477;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.prediction-card p {
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.lucky-card {
+    margin-top: 20px;
+    padding: 22px;
+    background: #d9ad6212;
+    border: 1px solid #d9ad6240;
+    border-radius: 12px;
+    display: grid;
+    gap: 10px;
+}
+
+.lucky-card span {
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.lucky-card strong {
+    color: #f0cf87;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.disclaimer {
+    font-size: 11px;
+    color: #888;
+    line-height: 1.6;
+    margin-top: 25px;
+}
+
+.result-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer p {
+    color: #d9ad62;
+    letter-spacing: 3px;
+}
+
+@media(max-width: 500px) {
+    nav { padding: 20px 5%; }
+    .logo { font-size: 17px; }
+    .nav-label { font-size: 9px; }
+    .hero { padding-top: 45px; }
+    .time-box { min-width: 60px; padding: 12px 5px; }
+    .time-box strong { font-size: 22px; }
+    .quiz-container, .result-container { padding: 22px 17px; }
+    .question-title { font-size: 21px; }
+    .option-list, .prediction-grid { grid-template-columns: 1fr; }
+    .quiz-buttons { gap: 8px; }
+    .back-btn, .next-btn { padding: 14px 15px; }
+}
